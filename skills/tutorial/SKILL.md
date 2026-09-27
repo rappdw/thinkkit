@@ -29,20 +29,21 @@ that. Keep the pace conversational.
 
 Open with a brief framing, then find out where to go:
 
-> Thinkkit is a collection of structured thinking tools. There are thirteen
+> Thinkkit is a collection of structured thinking tools. There are fourteen
 > skills organized into five patterns. Rather than walk through all of them,
 > let me point you at what's most useful for your situation.
 >
 > What brought you here?
 >
 > 1. I have a decision to make and want to pressure-test it (quick gut-check or formal debate)
-> 2. I'm evaluating a vendor, product, or my own security posture
-> 3. I need to work through a complex problem or explore a topic
-> 4. I want to deeply learn a topic or concept
-> 5. I need to document or understand a codebase
-> 6. I'm about to go into a meeting and want help capturing it
-> 7. I need to draft a press release, announcement, or presentation deck
-> 8. Just give me the full tour
+> 2. I have several decisions to work through, one at a time
+> 3. I'm evaluating a vendor, product, or my own security posture
+> 4. I need to work through a complex problem or explore a topic
+> 5. I want to deeply learn a topic or concept
+> 6. I need to document or understand a codebase
+> 7. I'm about to go into a meeting and want help capturing it
+> 8. I need to draft a press release, announcement, or presentation deck
+> 9. Just give me the full tour
 
 Based on their answer, go to the appropriate section below. If they pick
 "full tour," cover all five patterns in sequence with less depth per skill.
@@ -59,7 +60,9 @@ other, then synthesize. For pressure-testing decisions and reviews.
 before generating anything. The discipline is asking first, writing after.
 `learn-with-me` inverts the direction: Claude holds the knowledge and the
 user builds understanding through teach-back rounds.
-*Skills: `explore-with-me`, `init-discovery`, `learn-with-me`*
+`decide-with-me` points the discipline at choices: one decision at a time,
+iterated until the user says go.
+*Skills: `explore-with-me`, `init-discovery`, `learn-with-me`, `decide-with-me`*
 
 **Iterative analysis** — Deep code exploration followed by document
 generation with pressure-test loops.
@@ -201,6 +204,36 @@ explanation that feels clear and evaporates by Friday.
 back, plus an optional saved "teaching snapshot" in `learning-log/` — the
 idea in one sentence, the analogy that worked (with its limits), the
 mechanism, and a self-test for six-months-later you.
+
+---
+
+### decide-with-me — Work through decisions one at a time
+
+**What it does:** Takes the decisions that are blocking work, whether they
+came up in the conversation or you list them yourself, and walks through them
+one at a time. Each one gets context, 2-4 real options with pros, cons, and
+reversibility, and a recommendation with a confidence level and "what would
+change my mind." You iterate as long as you like. Say **go** and it locks the
+decision, checks how that affects the remaining decisions, and moves to the
+next one.
+
+**When to reach for it:** Claude has just asked you for several decisions at
+once, and you'd rather take them one at a time with full context than answer
+them all in a single terse reply.
+
+**Try this:**
+```
+/thinkkit:decide-with-me
+```
+(with no argument, it uses the decisions pending in the conversation), or
+name them yourself:
+```
+/thinkkit:decide-with-me database choice, auth provider, and deploy target
+```
+
+**What you get:** One decision per round, nothing implemented until you say
+go, and a summary table at the end. It can also append the decisions to an
+existing `decision-log.md` or save them to `decisions/`.
 
 ---
 
@@ -399,7 +432,8 @@ document. They're complementary, not redundant.
 
 **Strategy workflow:** `explore-with-me` to surface the right framing →
 `council` for a fast multi-angle gut-check, or `boardroom` for a formal
-debate → `ciso-review` if there's an adoption/security dimension.
+debate → `ciso-review` if there's an adoption/security dimension →
+`decide-with-me` to lock the resulting calls one at a time.
 
 **Learning workflow:** `map-the-repo` to survey an unfamiliar codebase →
 `learn-with-me` to deeply understand the concepts it uses. Or standalone:
