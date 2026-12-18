@@ -29,7 +29,11 @@ honest options, and a recommendation that takes a position.
 ## Step 1: Build the docket
 
 **Check for sandy.** Once, before anything else, check whether `/etc/sandy-session.json`
-exists (Glob or Read). It tells you whether "Signaling the wait" below applies.
+exists. Make this its own tool call with Glob (pattern `sandy-session.json`, path `/etc`) or
+Read, and don't combine it with anything else. Don't use Bash for it: a shell command asks for
+permission in sessions with prompts on, and these two tools don't. No match, or a "file not
+found" error, means the session isn't under sandy. The result tells you whether "Signaling the
+wait" below applies.
 
 **Source the decisions.** Use the argument if one was given. Otherwise, use the decisions
 pending in this conversation: questions you've asked, forks you're blocked on, and choices you
