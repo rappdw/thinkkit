@@ -129,6 +129,25 @@ For **self-assessment mode**, add these additional lenses that don't appear in v
   disclose. If the user provided competitive landscape information, use it. If not, research
   what's publicly available.
 
+### Labeling the Evidence
+
+A reader can't tell a fact you checked from a sentence on the vendor's trust page unless the
+assessment says which it is. Tag every finding in the domain assessments, and every Key Finding
+in the Risk Summary, with one of:
+
+- **Verified** — confirmed from a source independent of the subject (an audit report you read,
+  a public incident record, a third-party registry). Cite the source.
+- **Vendor-claimed** — it comes from the subject's own materials or the user's description, and
+  nothing independent backs it. In self-assessment mode, call this **Self-reported**.
+- **Unknown** — you looked and found nothing, or had no way to look.
+
+Let the labels shape the rest of the assessment. A domain rated LOW on vendor claims alone
+should say so in its Key Finding. An Unknown on something that matters to the use case is a
+candidate hard question or condition for approval. If nothing could be checked independently
+(no web access, or the searches came back empty), say that at the top of the assessment, next
+to the recommendation, so the reader knows the whole review rests on the subject's own
+statements.
+
 ### Domain Framework
 
 #### 1. Security Architecture
@@ -246,9 +265,10 @@ current directory. Generate three files:
 
 ## Risk Summary
 
-| Domain | Rating | Key Finding |
-|--------|--------|-------------|
-[Only domains that apply — skip irrelevant ones]
+| Domain | Rating | Key Finding | Evidence |
+|--------|--------|-------------|----------|
+[Only domains that apply — skip irrelevant ones. Evidence is Verified, Vendor-claimed, or
+Unknown: the weakest label among the findings the rating rests on.]
 
 **Overall Risk Level:** [CRITICAL / HIGH / MEDIUM / LOW]
 
@@ -262,7 +282,8 @@ current directory. Generate three files:
 
 ## Domain Assessments
 
-[Detailed findings per relevant domain]
+[Detailed findings per relevant domain, each tagged Verified (with source), Vendor-claimed,
+or Unknown]
 
 ## GTM Impact Analysis (self-assessment mode only)
 
@@ -290,6 +311,8 @@ current directory. Generate three files:
 
 Create a self-contained HTML file (all CSS/JS inline) with:
 - **Risk heatmap** — evaluated domains as colored cells (red/amber/green) with key findings
+- **Evidence labels** — each finding shows whether it is Verified, Vendor-claimed, or Unknown,
+  as text beside the finding and not by color alone
 - **Recommendation badge** — prominent APPROVE/CONDITIONAL/REJECT with color coding
 - **Hard questions section** — expandable cards for each question
 - **Buyer analysis cards** (self-assessment mode) — how each CISO archetype reacts
