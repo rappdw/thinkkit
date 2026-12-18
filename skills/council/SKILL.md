@@ -97,38 +97,74 @@ so don't try to be balanced. Be the sharpest possible version of your perspectiv
 - Name the single thing you think everyone else will get wrong.
 - Your answer will be read side by side with the other advisors' in a blind review, so make
   the case completely and skip the preamble.
+- Don't name your lens or say which advisor you are. Reviewers must not be able to tell who
+  wrote which answer.
 ```
 
 Collect all answers. If an agent fails, proceed with the ones that succeeded (a council of 3
 still works).
 
-### Stage 2 — Peer Review (inline, anonymized)
+### Stage 2 — Peer Review (fresh subagents, anonymized)
 
-Now you (the main session) run the review inline. Strip every advisor's name and relabel the
-answers **Response A, Response B, Response C, …** in random order. The reviewers must not know
-which lens wrote which answer — blind review is the whole point.
+A review is blind only if the reviewer has never seen who wrote what. You have, so you can't be
+the reviewer: hand the review to fresh agents that receive nothing but the question and the
+unlabeled answers.
 
-For **each advisor lens**, write a short critique of every response and produce a ranking.
-Review from that lens's worldview — the Contrarian ranks differently than the Executor. For
-each reviewer, output:
+Prepare the answers once, and give every reviewer the same set:
 
-- A brief note per response on what it does well and poorly.
-- A ranking line in exactly this format (mirrors Karpathy's council):
+- Relabel them **Response A, Response B, Response C, …** in an order that differs from the
+  roster order. Keep the label-to-lens map to yourself until Stage 3.
+- Remove anything that gives an author away, such as "as the Contrarian".
+- Leave the rest verbatim. Don't summarize or tidy; the reviewers judge what was written.
+
+Then spin up **one reviewer per advisor lens, all in parallel**, in a single message. Pass
+`model: "sonnet"` for these agents unless the user asked for the most rigorous review available:
+critiquing and ranking a handful of answers is a bounded task, and this keeps the second round
+from doubling what the council costs.
+
+Instruct each reviewer:
 
 ```
+You are reviewing answers to a question that was put to a council of advisors. The answers are
+anonymous: you don't know who wrote which, and one of them may come from an advisor who thinks
+the way you do. Judge each on its merits.
+
+Your reviewing lens: [Name] — [one-sentence description of how this lens thinks]
+
+The question before the council was:
+[question + any context the user provided]
+
+The answers:
+
+Response A:
+[answer]
+
+Response B:
+[answer]
+
+[...]
+
+For each response, say in a sentence or two what it gets right and what it gets wrong or
+misses, judged from your lens. Then end with a ranking, strongest first, on its own line in
+exactly this format:
+
 FINAL RANKING: 1. Response X  2. Response Y  3. Response Z  ...
 ```
 
-Then compute an **aggregate ranking** by averaging each response's position across all
-reviewers (lower average = stronger). Note where the council strongly agreed and where it
-split — disagreement is signal, not noise.
+The ranking line mirrors Karpathy's council and is what you aggregate. Compute an **aggregate
+ranking** by averaging each response's position across all reviewers (lower average =
+stronger). If a reviewer fails or returns no usable ranking, aggregate the ones you have and
+say how many counted. Note where the council strongly agreed and where it split —
+disagreement is signal, not noise.
 
-Keep this stage tight and scannable. It's the reasoning, not the deliverable.
+Show the user a compact version of this stage: the aggregate ranking and the main points of
+agreement and disagreement. It's the reasoning, not the deliverable.
 
 ### Stage 3 — Chairman Synthesis (inline)
 
 Step into the role of Chairman and synthesize everything into the final answer. You have all
-the original opinions, the blind critiques, and the aggregate ranking. Do not just pick the
+the original opinions, the blind critiques, and the aggregate ranking, and you can now map the
+labels back to lenses. Do not just pick the
 top-ranked answer — synthesize across the council, keeping the strongest reasoning and
 discarding what the peer review exposed as weak.
 

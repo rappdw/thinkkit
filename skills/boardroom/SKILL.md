@@ -77,6 +77,14 @@ If not, interview them to create a brief one.
 
 When the user invokes `/thinkkit:boardroom [question]`, run the full debate:
 
+### Which model each round runs on
+
+Rounds 1 and 2 are the substance of the debate, so their agents inherit the session model:
+leave the Agent tool's `model` unset. Round 0 only produces two or three questions per advisor,
+which is a small, bounded task: pass `model: "sonnet"` for the Round 0 agents and for the
+optional follow-up probe. If the user asks for a cheaper or faster session, run Round 2 on
+`sonnet` as well and say so in the synthesis.
+
 ### Round 0: Discovery (Parallel)
 
 Before the advisors debate, they need to understand the situation deeply. Spin up one agent
