@@ -231,19 +231,43 @@ hierarchical mode, this draft spans the root `index.md` and each
 
 This is the critical quality step. For each iteration:
 
-**Step 1 — Gap detection (without re-reading source):**
-Go through each section of the spec and ask: "Could I actually implement this
-module from what's written here?" Flag every ambiguity, missing detail, or
-assumption that isn't spelled out. Be adversarial — look for:
-- Missing return types or error conditions
-- Implicit ordering dependencies
-- Configuration that's mentioned but not fully specified
-- Algorithms described in prose that need pseudo-code
+**Step 1 — Gap detection (by a reader who has not seen the source):**
+You have just read the code, so you can't tell what the spec leaves out: you
+fill every gap from memory without noticing. Give this step to a fresh agent
+that has only the spec. Spawn one `general-purpose` agent (leave `model`
+unset so it inherits the session model) and instruct it:
+
+```
+You are about to rebuild a software project from its specification alone.
+Read only the specification at [path(s)]. Do not open any other file in the
+repository: the test is whether the spec is enough by itself.
+
+Go through it section by section and ask: "Could I implement this from
+what's written here, without guessing?" List every place where you would
+have to guess. Look in particular for:
+- Missing return types, error conditions, exit codes, or default values
+- Ordering or precedence that is implied but not stated
+- Configuration that is mentioned but not fully specified
+- Algorithms described loosely enough that two readers would build them
+  differently
 - Interactions between components that aren't documented
+- Statements that contradict each other
+
+For each gap, give the section, quote the passage (or name what is absent),
+and state the exact question you would need answered. Order the list by how
+much damage a wrong guess would do to the rebuild. Don't suggest answers,
+and don't report wording or formatting issues.
+```
+
+Use a new agent for each iteration. One that has already seen an earlier
+draft remembers the answers it was given and stops noticing what's missing.
+If the Agent tool is unavailable, do this step yourself without re-reading
+the source, and treat the result as weaker evidence.
 
 **Step 2 — Resolve gaps (go back to source):**
-For each flagged gap, re-read the relevant source code and extract the
-missing detail.
+For each gap the reader reported, re-read the relevant source code and
+extract the missing detail. If the reader's question shows it misread a
+passage, the passage is unclear: rewrite it.
 
 **Step 3 — Update the spec:**
 Incorporate all resolved gaps into SPECIFICATION.md.

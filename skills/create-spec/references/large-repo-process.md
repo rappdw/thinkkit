@@ -213,7 +213,8 @@ runs its own pressure-test pass over the result.
 ## Step 8: Pressure test, scoped
 
 Run the pressure-test loop (from SKILL.md Phase 3) **per subsystem**, not
-once over the whole spec. After every subsystem has converged, do a
+once over the whole spec. The fresh reader in its Step 1 gets that
+subsystem's file plus the root `index.md`, and nothing else. After every subsystem has converged, do a
 **cross-cutting pass** to catch contract mismatches — e.g., an interface
 described one way in subsystem A's spec and differently in subsystem B's.
 This cross-cutting pass is what the root spec's inter-subsystem contract
