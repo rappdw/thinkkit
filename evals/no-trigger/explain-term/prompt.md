@@ -1,0 +1,9 @@
+---
+name: no-trigger-explain-term
+tags: [no-trigger]
+max_turns: 4
+allowed_tools: [Read, Glob, Grep, Skill]
+disallowed_tools: [Agent]
+---
+
+What is a press release embargo?
