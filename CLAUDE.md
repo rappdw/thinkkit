@@ -38,7 +38,16 @@ Skills fall into distinct workflow patterns. When creating or modifying skills, 
 
 ## Skill Frontmatter
 
-Every SKILL.md requires YAML frontmatter with at minimum `name`, `description`, and `user-invocable: true`. The `description` field drives skill triggering — make it specific about when to trigger, and slightly "pushy" (Claude tends to undertrigger). Optional fields: `model`, `allowed-tools`, `argument-hint`.
+Every SKILL.md requires YAML frontmatter with at minimum `name`, `description`, and `user-invocable: true`. The `description` field drives skill triggering — make it specific about when to trigger, and slightly "pushy" (Claude tends to undertrigger). Describe the situations that should trigger it rather than piling up near-synonymous example phrases. Optional fields: `allowed-tools`, `argument-hint`, `disable-model-invocation`, `context: fork`, `model`, `effort`. `model` and `effort` apply only to the turn that invokes the skill, so they do nothing for multi-round skills. No skill here pins either; without a measured reason, leave the user's session settings in charge.
+
+## Writing Skill Bodies
+
+Skills run on current Claude models (Opus 5.5 at the time of writing), which follow instructions closely and literally. Write for that:
+
+- State instructions at normal volume and give the reason. Caps-lock emphasis (`MUST`, `ONLY`, `NEVER`) and "be thorough" boosters cause over-application; keep emphasis for the one or two constraints that really are hard, with the reason beside them.
+- Describe the output's purpose and audience instead of word or sentence counts. A numeric cap starves hard cases and pads easy ones.
+- Where a skill spawns subagents with a specific model, use the Agent tool's aliases (`fable`, `opus`, `sonnet`, `haiku`), never pinned model IDs. Pinned IDs go stale at the next release.
+- For generated HTML, name the specific default styles to avoid. A vague "clean, professional look" just produces a different default.
 
 ## Composability
 

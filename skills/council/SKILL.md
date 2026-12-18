@@ -89,13 +89,14 @@ Your lens: [Name] — [one-sentence description of how this lens thinks and what
 The question before the council is:
 [question + any context the user provided]
 
-Answer the question fully, but ONLY through your lens. Don't try to be balanced or cover every
-angle — that's other advisors' job. Be the sharpest possible version of YOUR perspective.
+Answer the question fully, but only through your lens. Other advisors cover the other angles,
+so don't try to be balanced. Be the sharpest possible version of your perspective.
 
 - Lead with your actual answer/recommendation, then justify it.
 - Be concrete and specific. Use numbers, examples, or mechanisms where they help.
 - Name the single thing you think everyone else will get wrong.
-- 250–500 words. No preamble.
+- Your answer will be read side by side with the other advisors' in a blind review, so make
+  the case completely and skip the preamble.
 ```
 
 Collect all answers. If an agent fails, proceed with the ones that succeeded (a council of 3
@@ -111,7 +112,7 @@ For **each advisor lens**, write a short critique of every response and produce 
 Review from that lens's worldview — the Contrarian ranks differently than the Executor. For
 each reviewer, output:
 
-- 1–2 sentences per response on what it does well and poorly.
+- A brief note per response on what it does well and poorly.
 - A ranking line in exactly this format (mirrors Karpathy's council):
 
 ```
@@ -135,16 +136,16 @@ Produce the final output for the user:
 
 > ## Council Verdict: [question, condensed]
 >
-> **The call:** [the clear recommendation, 1–3 sentences. Take a position — hedging defeats
+> **The call:** [the clear recommendation, stated briefly. Take a position — hedging defeats
 > the purpose.]
 >
-> **Why:** [2–4 bullets of the reasoning that survived peer review, attributed to lenses where
+> **Why:** [bullets of the reasoning that survived peer review, attributed to lenses where
 > useful — e.g. "The Contrarian's point about X held up; the Expansionist's upside case did not."]
 >
 > **What the council split on:** [the genuine disagreement, and how you resolved it — or that
 > it's a real judgment call the user must make, with the tradeoff named.]
 >
-> **Monday morning:** [2–4 concrete next steps the user can act on immediately. This is the
+> **Monday morning:** [the concrete next steps the user can act on immediately. This is the
 > Executor's contribution — make it actionable, not aspirational.]
 >
 > **Strongest single point:** [the one insight from the whole session most worth remembering.]

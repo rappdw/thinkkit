@@ -135,10 +135,11 @@ Spin up one agent per advisor, all in parallel. Each agent receives:
 - The user's question
 
 Each agent writes their advisor's position:
-- **800-1200 words** arguing their position (more or less as needed to convey 95% of their
-  point — don't pad, don't truncate prematurely)
+- A full argument for their position: long enough to make the whole case with specifics,
+  and no longer. Every other advisor will read it before rebutting.
 - A clear **YES / NO / CONDITIONAL** vote
-- **Specific numbers and projections** on cost, revenue, impact, and team joy where relevant
+- **Quantified estimates** on cost, revenue, impact, and team joy where relevant, each with
+  the assumption behind it
 - Written in first person, in the advisor's voice and thinking style
 
 Instruct each agent:
@@ -152,22 +153,26 @@ Here is the business context:
 
 The question before the board is: [question]
 
-Write your position in 800-1200 words (more or less as needed). Argue from your specific
-worldview and priorities. Include:
+Write your position. Argue from your specific worldview and priorities, and make the whole
+case with specifics. The other advisors will read every position before they rebut, so make
+it complete but not padded. Include:
 - Your YES/NO/CONDITIONAL vote
-- Specific numbers, projections, or frameworks that support your position
+- Numbers, projections, or frameworks that support your position. Where a figure isn't in
+  the business context, present it as your estimate and state the assumption behind it.
 - What you think the biggest risk is
 - What you think everyone else will get wrong
 
 Write in first person as [Name]. Be direct, be specific, be yourself.
 ```
 
+The stated assumptions do double duty: they become the slider inputs in `debate.html`.
+
 ### Round 2: Rebuttals (Parallel)
 
 Collect all Round 1 positions. Spin up agents again in parallel. Each agent receives all
 other advisors' Round 1 positions plus their own.
 
-Each agent writes a **400-800 word rebuttal** that includes:
+Each agent writes a **rebuttal**, tighter than its opening position, that includes:
 - **Who they disagree with most** and why, referencing that person's actual argument
   (quote them, name them)
 - **Who made them think** — did anyone shift their perspective?
@@ -181,7 +186,7 @@ You are still [Name]. Here is what every advisor argued in Round 1:
 
 [all positions]
 
-Now write your rebuttal (400-800 words). You MUST:
+Now write your rebuttal. Keep it tighter than your opening position. In it:
 - Name the advisor you disagree with most and quote their actual argument
 - Explain why they're wrong or missing something
 - Acknowledge if anyone made a point that shifted your thinking
@@ -248,7 +253,10 @@ Create a self-contained HTML file (all CSS/JS inline) with:
 - **Vote change visualization** — show Round 1 → Final vote with visual indicators
 - **Interactive sliders** for key assumptions that emerged from the debate (price points,
   conversion rates, team size, timeline, etc.) that dynamically recalculate projections
-- **Clean, professional styling** — dark header, card layout, readable typography
+- **Styling** — dark header, card layout, readable typography. The advisors' names, votes,
+  and the sliders should carry the page, not decoration. Avoid the stock generated-page look:
+  no cream or off-white background, no italic accent words in headings, no numbered
+  "01/02/03" section labels, no monospace labels, no pill-shaped buttons.
 - Brand it as "Boardroom — Strategic Decision Analysis"
 
 The sliders should update projected numbers in real-time using JavaScript. Identify the

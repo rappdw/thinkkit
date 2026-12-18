@@ -28,7 +28,7 @@ Template:
 >    plus deep specs for 2–5 subsystems you name. One session.
 >
 > 3. **Hierarchical, single session** — root spec + per-subsystem specs
->    under `SPECIFICATION/`. Subsystems explored in parallel via Explore
+>    under `SPECIFICATION/`. Subsystems explored in parallel by
 >    subagents. Depth capped by context budget; I'll flag any shallow
 >    subsystems in the output.
 >
@@ -189,8 +189,10 @@ can target it individually:
 ## Step 7: Parallel exploration (tier 3)
 
 For hierarchical-single-session, delegate each subsystem's initial
-exploration to an `Agent` call with `subagent_type: Explore`. Each agent
-returns a focused summary: entry points, public interfaces, key data
+exploration to an `Agent` call with `subagent_type: general-purpose`. Use
+`general-purpose` rather than `Explore`: Explore agents read excerpts to
+locate code, while a reconstruction-grade summary needs whole files read
+closely. Each agent returns a focused summary: entry points, public interfaces, key data
 models, notable algorithms, gaps observed.
 
 Run agents in parallel by issuing multiple Agent tool calls in a single
@@ -288,8 +290,8 @@ every step must be safe to re-enter from a fresh read of the manifest:
    OR >500 source files, split it into ≤3 concern groups (chosen by the
    main session from the subsystem's layout — e.g., "ingestion
    pipeline," "admin API," "shared models") and dispatch one
-   `Agent(subagent_type: Explore)` per group in a single response so
-   they run in parallel. Otherwise dispatch a single Explore agent.
+   `Agent(subagent_type: general-purpose)` per group in a single response
+   so they run in parallel. Otherwise dispatch a single agent.
    Never exceed 3 parallel agents — the goal is bounded main-context
    pressure, not maximum parallelism.
 6. **Synthesize the full 10-section spec** into
@@ -314,7 +316,7 @@ entry.
 Size measurement uses the same build-file + source-file counts as
 Phase 0.5 of SKILL.md, scoped to the subsystem's `path`:
 
-- ≤10 projects AND ≤500 source files → 1 Explore agent, whole subsystem
+- ≤10 projects AND ≤500 source files → 1 agent, whole subsystem
 - otherwise → 2 or 3 agents, sharded by concern group
 
 If a clean concern split isn't obvious, default to 2 agents: one
@@ -341,10 +343,10 @@ Exit the loop cleanly when any of these fires:
 Before each iteration, emit a single-line header:
 
 ```
-[3/16] billing — sharded into 2 Explore agents
+[3/16] billing — sharded into 2 agents
 ```
 
-Format: `[<index>/<total>] <slug> — sharded into <K> Explore agent(s)`
+Format: `[<index>/<total>] <slug> — sharded into <K> agent(s)`
 where `<total>` is `len(priority-order)` and `<index>` is the 1-based
 position of the current subsystem within it.
 

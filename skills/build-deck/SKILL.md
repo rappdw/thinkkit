@@ -70,7 +70,7 @@ python3 qa.py               # verbatim + structure + stepmark + budget checks; e
 python3 build.py --preview <id>   # single-slide harness to eyeball one slide's layout/steps
 node test/state.test.mjs && node test/integration.test.mjs   # engine sanity (optional)
 ```
-Fix until `qa.py` prints **DECK QA: ALL PASS**. QA is structural, not visual — always open the built files in a real browser at the presenter's actual viewport (often a ~960px-CSS MacBook screen) and step through. Layout bugs hide at that width; `references/design-system.md` documents the ones that recur.
+Fix until `qa.py` prints **DECK QA: ALL PASS**. QA is structural, not visual — always open the built files in a real browser at the presenter's actual viewport (often a ~960px-CSS MacBook screen) and step through. Layout bugs hide at that width; `references/design-system.md` documents the ones that recur. If you can capture screenshots in this environment (for example, headless Chrome from Bash at a 960px-wide window), screenshot each slide at its final step and inspect them yourself for overflow, clipping, and drifted labels before the human pass. It catches most layout bugs early, but it doesn't replace stepping through the reveals in a real browser.
 
 ### Phase 5 — Rehearse the two windows
 Open `presenter.html`, click **Open audience window** (or open `slides.html` in a second window by hand — sync works either way). Confirm they track: Space/→ advance, ← back, PgUp/PgDn whole slides, Home/End, **B** blank the audience, **C** appendix, **Q** jump to Q&A, **T** start/stop the clock.

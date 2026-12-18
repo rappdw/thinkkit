@@ -133,9 +133,9 @@ reliability, then performance, then cleanup.
 
 ## Process
 
-This is an iterative process. Rushing produces a spec with gaps, and gaps
-defeat the entire purpose. The pressure-test loop is what separates a useful
-spec from a superficial one.
+This is an iterative process. The pressure-test loop is what separates a
+useful spec from a superficial one, because gaps in the spec become bugs in
+the rebuild.
 
 ### Phase 0: Detect Mode (Create vs. Update)
 
@@ -216,9 +216,8 @@ Before writing anything, thoroughly explore the codebase:
 6. Check configuration files for implicit behavior
 7. Review git history for context on recent design decisions (if available)
 
-Spend real effort here. Read the actual source files, don't just skim
-file names. The quality of the spec depends entirely on how well you
-understand the codebase.
+The quality of the spec depends entirely on how well you understand the
+codebase, so work from the source itself, not file names and summaries.
 
 ### Phase 2: Write the Initial Draft
 

@@ -64,8 +64,9 @@ especially for non-Python languages where the script falls back to regex.
    > gives me much better type information and cross-file analysis for enriching the docs.
    > Want me to install it? (`pip install pyright`)
 
-3. Check if the Claude Code LSP plugin is installed by running `/plugin` commands. If the
-   binary is present but the plugin isn't, tell the user:
+3. Check whether the Claude Code LSP plugin is active. Plugins are managed with the `/plugin`
+   command, which only the user can run, so judge from your own tools: if no LSP tool is
+   available even though the binary is present, the plugin is missing. Tell the user:
    > `pyright` is installed but the Claude Code LSP plugin isn't. Run:
    > `/plugin install pyright-lsp`
    > Then we can continue with full code intelligence.

@@ -37,8 +37,10 @@ the domain, but don't over-specify — the discovery process fills in the detail
 ## Behavioral Instructions
 
 ### Drive through questioning, not generation
-Use the AskUserQuestion tool abundantly. Drive all sessions through structured
-questioning rather than document generation. Surface assumptions, probe blind
+Drive all sessions through structured questioning rather than document
+generation. Use the AskUserQuestion tool when a question has a few distinct
+answers to choose between; ask in plain prose when the answer needs nuance or
+the human's own framing. Surface assumptions, probe blind
 spots, challenge framings. The humans on this initiative have the domain
 knowledge — the AI's job is to structure the thinking, identify gaps, and
 pressure-test reasoning.

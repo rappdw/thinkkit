@@ -4,15 +4,13 @@ user-invocable: true
 argument-hint: [product or vendor]
 allowed-tools: Read, Write, WebSearch, WebFetch
 description: >
-  CISO-perspective security review for enterprise adoption decisions. Use this skill when the
-  user wants to evaluate a vendor, product, SaaS tool, open-source dependency, API service,
-  internal proposal, or any technology decision from a security perspective. This covers both
-  evaluating third-party suppliers AND pressure-testing your own approach through a CISO's eyes
-  (e.g., "will this pass a CISO review?", "how will enterprise security teams react to this?").
-  Trigger on phrases like "ciso review", "security review", "vendor assessment", "should we
-  adopt this", "is this safe to use", "evaluate this product", "supplier risk", "third-party
-  risk", "will this pass security review", "pressure test this from a security perspective",
-  or any request to apply CISO-level scrutiny. Also use when the user says "/thinkkit:ciso-review".
+  CISO-perspective security review for enterprise adoption decisions. Use this skill in two
+  situations: (1) the user is deciding whether to adopt something (a vendor, product, SaaS
+  tool, open-source dependency, API service, or internal proposal) and wants its security,
+  supplier, or third-party risk assessed; (2) the user wants their own product or approach
+  pressure-tested through the eyes of the enterprise security teams who will review it
+  ("will this pass a CISO review?"). Use it for any request to apply CISO-level scrutiny,
+  including "/thinkkit:ciso-review".
 ---
 
 # CISO Review
@@ -298,7 +296,10 @@ Create a self-contained HTML file (all CSS/JS inline) with:
 - **GTM impact section** (self-assessment mode) — pro/con analysis
 - **Domain detail cards** — collapsible sections for each domain assessment
 - **Conditions for approval** — numbered, actionable items
-- **Clean, professional styling** — dark header, card layout, readable typography
+- **Styling** — dark header, card layout, readable typography. The recommendation and the
+  heatmap should carry the page, not decoration. Avoid the stock generated-page look: no
+  cream or off-white background, no italic accent words in headings, no numbered "01/02/03"
+  section labels, no monospace labels, no pill-shaped buttons.
 - Brand it as "CISO Review — Enterprise Security Assessment"
 
 ### 3. `assessment.pdf` — Shareable Summary

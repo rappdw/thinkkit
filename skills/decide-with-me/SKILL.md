@@ -2,7 +2,7 @@
 name: decide-with-me
 user-invocable: true
 argument-hint: [decisions to walk through — or blank to use the ones pending in this conversation]
-allowed-tools: Read, Write, Glob, Grep
+allowed-tools: Read, Write, Glob, Grep, Bash(sandy-await-input)
 description: >
   Walk the user through pending decisions one at a time. For each: the details, the real
   options, and a recommendation; iterate as long as the user wants; lock it only when they say
@@ -11,7 +11,7 @@ description: >
   of questions at once. Trigger on phrases like "walk me through the decisions", "walk me
   through the N decisions you need", "I need details, options and a recommendation", "one
   decision at a time", "I'll say go when I've decided", "let's go through these one by one", or
-  "/thinkkit:decide-with-me".
+  "decide-with-me".
 ---
 
 # Decide With Me
@@ -27,6 +27,9 @@ The user is the decider. Your job is to make each decision easy to make well: cl
 honest options, and a recommendation that takes a position.
 
 ## Step 1: Build the docket
+
+**Check for sandy.** Once, before anything else, check whether `/etc/sandy-session.json`
+exists (Glob or Read). It tells you whether "Signaling the wait" below applies.
 
 **Source the decisions.** Use the argument if one was given. Otherwise, use the decisions
 pending in this conversation: questions you've asked, forks you're blocked on, and choices you
@@ -77,7 +80,8 @@ Guidance:
   like with a short snippet. Seeing the options side by side is often what settles it.
 - **Always recommend.** "It depends" is not a recommendation. Say what it depends on, then say
   what you'd pick given what you know now.
-- **Stop after one decision.** Don't preview the next decision in the same message.
+- **Stop after one decision.** Don't preview the next decision in the same message. End the
+  turn as described in "Signaling the wait" below.
 - Present decisions in prose. Don't use a multiple-choice question widget; it cuts off the
   back-and-forth this skill is built for.
 
@@ -117,6 +121,15 @@ these. Skipped decisions stay on the docket and come back up at the end.
 **Locked stays locked.** Don't reopen a locked decision on your own. The one exception is when
 something you learn later actually makes it wrong. In that case, flag it explicitly ("New info
 bears on locked #1: ... Reopen it?") and let the user decide.
+
+## Signaling the wait
+
+Every turn in Steps 2–4 ends waiting for the user: a decision presented, a question answered,
+or a lock followed by the next decision. If `/etc/sandy-session.json` existed in Step 1, the
+session runs inside a sandy sandbox: make the last action of each such turn its own Bash call,
+`sandy-await-input`. It does nothing visible; it tells the host that this session is waiting
+for the user, not idle. If the command fails or isn't found, ignore it and don't retry. If the
+file didn't exist, skip this entirely and don't mention it.
 
 ## Step 5: Wrap up
 

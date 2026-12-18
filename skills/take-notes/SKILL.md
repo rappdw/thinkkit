@@ -212,5 +212,5 @@ or "wrap up":
   discussion notes.
 - When uncertain about what the user meant, ask rather than guess wrong.
   A quick "did you mean X or Y?" is better than a wrong note.
-- Do not use AI-sounding language. Write like a sharp colleague taking notes,
-  not like a summary generator.
+- Write like a sharp colleague taking notes: plain, specific, in the words
+  people actually used.
