@@ -12,7 +12,7 @@ description: >
   like "let's explore", "help me think through", "I need to figure out", "let's dig into",
   "what should I do about", or any open-ended problem where generating an answer prematurely
   would be worse than discovering the right framing first. Also use when the user says
-  "/thinkkit:explore-with-me" or "/thinkkit:explore".
+  "/thinkkit:explore-with-me".
 ---
 
 # Explore With Me
