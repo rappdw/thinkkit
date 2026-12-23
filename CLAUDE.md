@@ -62,7 +62,8 @@ Some skills chain naturally: `take-notes` produces files that `resolve-against-t
 - The skill writes only when `/etc/sandy-session.json` has a `brief_dir` value, to `<brief_dir>/claude.json`. Without it the skill prints the brief and writes nothing.
 - Shape: `{"v": 1, "needs_you": "nothing" | "blocking" | "when_convenient", "goal", "needs_you_text", "done", "now", "next", "updated_at"}`. Each text field is one line, about 300 characters at most and about 1,000 in all.
 - Refresh: on every invocation; in `bypassPermissions` sessions also at the end of each later turn that did work.
-- Status as of 2026-12-23: sandy has agreed to the `brief_dir` marker field (a comment on sandy#744) but the issue is unscheduled, so no released sandy sets it yet and the skill writes no file today. #744 also describes an optional `sandy-brief` helper that stamps the time and writes the file in one call; the skill doesn't use it yet.
+- Keep the skill's `## Keeping the file current` heading and its definition of "a turn that did work" stable: sandy's standing instruction ([rappdw/sandy#746](https://github.com/rappdw/sandy/issues/746)) defers to it. Sandy's install check also relies on `name: sitrep` in the frontmatter.
+- Status as of 2026-12-23: sandy plans the channel (#744) for 2.17.0, so no released sandy sets `brief_dir` yet and the skill writes no file today. Two follow-ups are filed: a `sandy-brief` helper that stamps the time and writes the file in one call ([rappdw/sandy#745](https://github.com/rappdw/sandy/issues/745); switch the skill's refresh to it when it ships, keeping the direct write as the fallback), and default install plus unprompted briefs in `bypassPermissions` sessions (#746).
 
 ## Meeting-Artifacts Contract (external consumers)
 

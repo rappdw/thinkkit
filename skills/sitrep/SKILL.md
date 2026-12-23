@@ -27,7 +27,8 @@ from many sessions can be scanned side by side.
 
 Read `/etc/sandy-session.json` as its own tool call. Use Read, not Bash: a shell command asks
 for permission in sessions with prompts on, and Read doesn't. A "file not found" error means the
-session isn't under sandy; skip Step 3 and the two sandy parts of Step 4, and don't mention them.
+session isn't under sandy; skip Step 3, "Signaling a wait" and "Keeping the file current",
+and don't mention them.
 If the file exists, note two values from it: `brief_dir` and `permission_mode`. `brief_dir` is
 the directory where sandy collects status briefs for a fleet view. Older versions of sandy
 don't set it; without it there is nothing to write to, so skip Step 3 and "Keeping the file
@@ -117,16 +118,37 @@ because the file exists and hasn't been read in this session, Read it and write 
 
 The brief is a report, not a pause. If work was in progress and nothing blocks it, carry on.
 
-**Keeping the file current.** A stale brief in a fleet view misleads more than a missing one.
-If you wrote the file in Step 3 and `permission_mode` was `bypassPermissions`, then for the
-rest of this session rewrite the file at the end of every turn where work happened, just
-before you stop to wait for the user. That is the moment the Needs-you line matters most. Do it
-quietly, without printing the brief again, and skip it for a turn that changed nothing (a
-one-line answer to a question). In any other permission mode, each rewrite would ask the user
-for approval, so update the file only when this skill is invoked.
-
 **Signaling a wait (sandy only).** If the turn ends with a `blocking:` need, make the last
 action of the turn, after any file write, its own Bash call, `sandy-await-input`. It does
 nothing visible; it tells the host that this session is waiting for the user, not idle. Print
 the brief before the call and add no text after it. If the command fails or isn't found, ignore
 it and don't retry.
+
+## Keeping the file current
+
+A stale brief in a fleet view misleads more than a missing one. So once a session is writing
+the brief file, it rewrites the file at the end of every turn that did work, just before it
+stops to wait for the user. That is the moment the Needs-you line matters most.
+
+**When this applies.** Either of these:
+
+- You wrote the file in Step 3 and `permission_mode` was `bypassPermissions`. It then applies
+  for the rest of the session.
+- The session's own instructions tell you to keep the status brief current.
+
+In any other permission mode, each rewrite would ask the user for approval, so update the file
+only when this skill is invoked.
+
+**A turn that did work** is one in which any of these happened:
+
+- you changed a file, or ran a command that changed something outside the conversation;
+- you started or finished a step toward the goal;
+- a background task or subagent started, finished, or failed;
+- what you need from the user changed: a new question, or an answer that cleared one.
+
+A turn that only answered a question, read files, or talked through options did no work, and
+the file stays as it is.
+
+**How to refresh.** Rewrite the whole file as Step 3 describes, every field and a new
+`updated_at`. Do it quietly, without printing the brief again, as the last thing in the turn
+apart from `sandy-await-input`.
