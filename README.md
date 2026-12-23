@@ -31,6 +31,7 @@ claude --plugin-dir /path/to/thinkkit
 | **Explore With Me** | `/thinkkit:explore-with-me` | You need to think through a problem, explore a topic in depth, or structure your thinking on any open-ended question |
 | **Learn With Me** | `/thinkkit:learn-with-me` | You want to actually understand a topic, Feynman-style: you explain it back, and Claude probes the gaps until it holds up |
 | **Decide With Me** | `/thinkkit:decide-with-me` | Work is blocked on several choices that are yours to make, and you want them one at a time — details, options, a recommendation — locked only when you say "go" |
+| **Sitrep** | `/thinkkit:sitrep` | You're running several agents and have lost the thread on this one: a five-line brief of the goal, what it needs from you, what's done, what's in progress, and what's next |
 | **Init Discovery** | `/thinkkit:init-discovery` | You're starting a multi-session investigation and need a structured project scaffold |
 | **Map The Repo** | `/thinkkit:map-the-repo` | You want to document a codebase, generate a browsable wiki, or onboard someone to a project |
 | **Create Spec** | `/thinkkit:create-spec` | You need a single specification document complete enough to reconstruct a repo from scratch |

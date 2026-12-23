@@ -29,8 +29,9 @@ that. Keep the pace conversational.
 
 Open with a brief framing, then find out where to go:
 
-> Thinkkit is a collection of structured thinking tools. There are fourteen
-> skills organized into five patterns. Rather than walk through all of them,
+> Thinkkit is a collection of structured thinking tools. There are fifteen
+> skills: fourteen organized into five patterns, plus `sitrep`, a status
+> brief for when you're running several sessions at once. Rather than walk through all of them,
 > let me point you at what's most useful for your situation.
 >
 > What brought you here?
@@ -73,6 +74,8 @@ generation with pressure-test loops.
 
 **Guided drafting** — Turn a short brief into a structured deliverable,
 asking only for the gaps. *Skills: `press-release`, `build-deck`*
+
+One skill sits outside the patterns: `sitrep` reports on the session itself.
 
 ## Skill-by-skill walkthroughs
 
@@ -234,6 +237,27 @@ name them yourself:
 **What you get:** One decision per round, nothing implemented until you say
 go, and a summary table at the end. It can also append the decisions to an
 existing `decision-log.md` or save them to `decisions/`.
+
+---
+
+### sitrep — Where this session stands
+
+**What it does:** Prints a five-line brief on the session's own work: the
+goal, what it needs from you, what's done (with anything unchecked marked
+unverified), what's in progress, and what's next. The lines are the same in
+every session, so briefs from several agents can be scanned side by side.
+
+**When to reach for it:** You're running several agents, you switch back to
+one, and you can't remember what it was doing or whether it's waiting on you.
+
+**Try this:**
+```
+/thinkkit:sitrep
+```
+or just ask "where are we, and what do you need from me?"
+
+**What you get:** The brief, and nothing else. In a sandy sandbox that
+supports it, the brief is also written to a file that a fleet view can read.
 
 ---
 
@@ -434,6 +458,10 @@ document. They're complementary, not redundant.
 `council` for a fast multi-angle gut-check, or `boardroom` for a formal
 debate → `ciso-review` if there's an adoption/security dimension →
 `decide-with-me` to lock the resulting calls one at a time.
+
+**Many-agents workflow:** `sitrep` when you return to a session → if its
+"Needs you" line lists several decisions, `decide-with-me` to work through
+them.
 
 **Learning workflow:** `map-the-repo` to survey an unfamiliar codebase →
 `learn-with-me` to deeply understand the concepts it uses. Or standalone:

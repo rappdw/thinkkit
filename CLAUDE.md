@@ -36,6 +36,8 @@ Skills fall into distinct workflow patterns. When creating or modifying skills, 
 
 **Guided drafting** (press-release): Turn a short brief into a structured deliverable, asking only for the missing essentials rather than running a full interview. `press-release` mines the invoking prompt, fills gaps, and emits a six-section release defined by `references/template.md`, marking assumptions/gaps/unverified stats inline. The methodology lives in `references/` (a `worksheet.md` intake checklist and a `template.md` output structure).
 
+**Session report** (sitrep): A single-turn brief on the session's own work for a user switching back in from other agents: five fixed lines (Goal, Needs you, Done, Now, Next) drawn from what is already in context, with no new investigation. Where sandy provides a place for it, the skill also writes the brief to a file for a fleet view (see Status-Brief File below).
+
 ## Skill Frontmatter
 
 Every SKILL.md requires YAML frontmatter with at minimum `name`, `description`, and `user-invocable: true`. The `description` field drives skill triggering — make it specific about when to trigger, and slightly "pushy" (Claude tends to undertrigger). Describe the situations that should trigger it rather than piling up near-synonymous example phrases. Optional fields: `allowed-tools`, `argument-hint`, `disable-model-invocation`, `context: fork`, `model`, `effort`. `model` and `effort` apply only to the turn that invokes the skill, so they do nothing for multi-round skills. No skill here pins either; without a measured reason, leave the user's session settings in charge.
@@ -52,6 +54,15 @@ Skills run on current Claude models (Opus 5.5 at the time of writing), which fol
 ## Composability
 
 Some skills chain naturally: `take-notes` produces files that `resolve-against-transcript` consumes. `explore-with-me` feeds into `init-discovery` for multi-session projects. When modifying these skills, preserve the file format conventions that enable this chaining (e.g., `meeting-notes/YYYY-MM-DD-<slug>.md` naming, `name: note` speaker attribution format).
+
+## Status-Brief File (sandy's contract)
+
+`sitrep` can write its brief to a file that sandy publishes to a fleet view ([tidepool#59](https://github.com/rappdw/tidepool/issues/59)). The file format belongs to sandy ([rappdw/sandy#744](https://github.com/rappdw/sandy/issues/744)), not to this repo; thinkkit is one writer of it. Follow that issue, and later sandy's SPECIFICATION, instead of changing the shape here.
+
+- The skill writes only when `/etc/sandy-session.json` has a `brief_dir` value, to `<brief_dir>/claude.json`. Without it the skill prints the brief and writes nothing.
+- Shape: `{"v": 1, "needs_you": "nothing" | "blocking" | "when_convenient", "goal", "needs_you_text", "done", "now", "next", "updated_at"}`. Each text field is one line, about 300 characters at most and about 1,000 in all.
+- Refresh: on every invocation; in `bypassPermissions` sessions also at the end of each later turn that did work.
+- Status as of 2026-12-23: sandy has agreed to the `brief_dir` marker field (a comment on sandy#744) but the issue is unscheduled, so no released sandy sets it yet and the skill writes no file today. #744 also describes an optional `sandy-brief` helper that stamps the time and writes the file in one call; the skill doesn't use it yet.
 
 ## Meeting-Artifacts Contract (external consumers)
 

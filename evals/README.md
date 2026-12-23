@@ -31,11 +31,13 @@ near zero is not adding anything on that model.
 Two identical runs of the quality group have differed by 0.1 overall and by 0.5 on a single
 case, so read small differences as noise.
 
-Known limit: the `council`, `create-spec` and `press-release` cases are at ceiling. Bare Opus 5.5
-passes them as often as the skill does, so they catch a regression but cannot show an
+Known limit: the `council`, `create-spec`, `press-release` and `sitrep` cases are at ceiling. Bare
+Opus 5.5 passes them as often as the skill does (for `sitrep`, watch the unscored `brief-shape`
+and `skill-fired` lines instead: they show whether the fixed five-line form appeared), so they catch a regression but cannot show an
 improvement. A larger `create-spec` fixture (about 870 lines, 45 planted details) was tried and
 bare Opus caught all 45, so making that case harder needs a repo of several thousand lines.
 
-Not covered: `boardroom` and `build-deck` end to end (too many subagents to run routinely),
+Not covered: `sitrep`'s brief file (it is written only where sandy provides a `brief_dir`, and the
+suite runs on the host), `boardroom` and `build-deck` end to end (too many subagents to run routinely),
 `map-the-repo` (needs a shell grant), and any turn after the first in the interview skills
 (runs are non-interactive).
