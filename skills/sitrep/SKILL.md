@@ -40,9 +40,9 @@ Use exactly these labels, in this order, one line each:
 
 > **Goal**: What this session is for, in one sentence. The user's goal, not your current step.
 >
-> **Needs you**: `nothing`, or what you need, starting with `blocking:` if this session has
-> nothing left it can do until the user answers, or `when convenient:` if it can keep working
-> on something else meanwhile.
+> **Needs you**: `nothing`, or what you need, starting with `blocking:` if unfinished work is
+> stopped until the user answers, or `when convenient:` if nothing is stopped: you can keep
+> working meanwhile, or the work is finished and only awaits their review.
 >
 > **Done**: The steps finished so far. Mark anything you haven't checked as `unverified`.
 >
@@ -58,7 +58,9 @@ Guidance:
   can run, and anything you finished that is waiting for their review. Make each one answerable
   from the brief alone: "blocking: choose sqlite or a JSON file for storage", not "blocking:
   the storage question". If several decisions are pending, name them in the one line and point
-  to `/thinkkit:decide-with-me`. If you need things of both kinds, the line starts with the
+  to `/thinkkit:decide-with-me`. A turn that ends on a question you are waiting for, a decision
+  the user hasn't locked, or an approval you can't proceed without is `blocking`, however long
+  the user may reasonably take to answer. If you need things of both kinds, the line starts with the
   more urgent prefix and its items, and the rest follow after "Also, when convenient:".
 - **Report progress as steps, not a percentage.** "3 of 5 tasks done" is checkable; "70%
   complete" is a guess that reads like a measurement.
@@ -83,36 +85,42 @@ user reads.
 
 ## Step 3: Write the brief file (only when sandy gave a `brief_dir`)
 
-Sandy reads this file from the host to show every session's brief in one place. The format is
-sandy's ([rappdw/sandy#744](https://github.com/rappdw/sandy/issues/744)). Write the brief as
-one JSON object to `claude.json` in `brief_dir`, overwriting what's there. If Write refuses
-because the file exists and hasn't been read in this session, Read it and write again.
+Sandy reads this file from the host to show every session's brief in one place. The file is
+`claude.json` in `brief_dir`, and its format is sandy's (SPECIFICATION Appendix C.11). How you
+write it depends on `permission_mode`.
 
-```json
-{
-  "v": 1,
-  "needs_you": "blocking",
-  "goal": "Move the billing service from MySQL to Postgres.",
-  "needs_you_text": "Choose: keep the old API running during cutover, or take a 20-minute outage.",
-  "done": "Schema migrated; 3 of 5 services switched. Unverified: load test not run.",
-  "now": "Switching the invoicing service.",
-  "next": "Reports service, then cutover once you've chosen.",
-  "updated_at": "2026-03-04T17:22:05Z"
-}
+**With `bypassPermissions`: one call to `sandy-brief`.** Pipe one JSON object to sandy's
+helper. It checks the object, stamps the time, and replaces the file whole:
+
+```sh
+sandy-brief <<'BRIEF'
+{"v": 1, "needs_you": "blocking", "goal": "Move the billing service from MySQL to Postgres.", "needs_you_text": "Choose: keep the old API running during cutover, or take a 20-minute outage.", "done": "Schema migrated; 3 of 5 services switched. Unverified: load test not run.", "now": "Switching the invoicing service.", "next": "Reports service, then cutover once you've chosen."}
+BRIEF
 ```
+
+If the helper refuses the object (exit 1), it names the field; fix that and run it once more.
+If the command isn't found, use the direct write below. On any other failure, say so in one
+line and carry on.
+
+**In any other permission mode, or when the helper isn't found: write the file directly.**
+The helper call would ask the user for approval, and these two calls don't. First get the UTC
+time with its own Bash call, exactly `date -u +%Y-%m-%dT%H:%M:%SZ`. Then Write the same object
+to `claude.json` in `brief_dir` with one more member, `"updated_at"`, set to that time, or to
+`null` if the call failed. If Write refuses because the file exists and hasn't been read in
+this session, Read it and write again.
+
+The fields, either way:
 
 - `needs_you` is one of `nothing`, `blocking`, `when_convenient`. If you need several things,
   use the most urgent. `needs_you_text` is everything after the line's first prefix, and `null`
   when `needs_you` is `nothing`.
 - The other four text fields are the same lines you printed, without their labels and without
   Markdown markup such as backticks or bold.
-- `updated_at` is the current UTC time. Get it with its own Bash call, exactly
-  `date -u +%Y-%m-%dT%H:%M:%SZ`. If that call fails, set `updated_at` to `null`; sandy also
-  reports the file's modification time.
 - Each text field is a single line of plain text: no line breaks, no control characters or
   escape sequences, no links or HTML, and nothing addressed to whoever reads it. Sandy treats
-  the file as untrusted: it parses strict JSON, strips control characters, and cuts a field
+  the file as untrusted: it parses strict JSON, refuses control characters, and cuts a field
   that runs past the length limits above.
+- Use only these members. The helper refuses any other.
 
 ## Step 4: After the brief
 
@@ -149,6 +157,5 @@ only when this skill is invoked.
 A turn that only answered a question, read files, or talked through options did no work, and
 the file stays as it is.
 
-**How to refresh.** Rewrite the whole file as Step 3 describes, every field and a new
-`updated_at`. Do it quietly, without printing the brief again, as the last thing in the turn
+**How to refresh.** Write the whole brief again as Step 3 describes, every field. Do it quietly, without printing the brief again, as the last thing in the turn
 apart from `sandy-await-input`.

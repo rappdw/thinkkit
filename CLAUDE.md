@@ -57,13 +57,14 @@ Some skills chain naturally: `take-notes` produces files that `resolve-against-t
 
 ## Status-Brief File (sandy's contract)
 
-`sitrep` can write its brief to a file that sandy publishes to a fleet view ([tidepool#59](https://github.com/rappdw/tidepool/issues/59)). The file format belongs to sandy ([rappdw/sandy#744](https://github.com/rappdw/sandy/issues/744)), not to this repo; thinkkit is one writer of it. Follow that issue, and later sandy's SPECIFICATION, instead of changing the shape here.
+`sitrep` can write its brief to a file that sandy publishes to a fleet view ([tidepool#59](https://github.com/rappdw/tidepool/issues/59)). The file format belongs to sandy (its SPECIFICATION, Appendix C.11; first proposed in [rappdw/sandy#744](https://github.com/rappdw/sandy/issues/744)), not to this repo; thinkkit is one writer of it. Follow sandy's SPECIFICATION instead of changing the shape here.
 
-- The skill writes only when `/etc/sandy-session.json` has a `brief_dir` value, to `<brief_dir>/claude.json`. Without it the skill prints the brief and writes nothing.
+- The skill writes only when `/etc/sandy-session.json` has a `brief_dir` value (sandy 2.17.0 and later), to `<brief_dir>/claude.json`. Without it the skill prints the brief and writes nothing.
 - Shape: `{"v": 1, "needs_you": "nothing" | "blocking" | "when_convenient", "goal", "needs_you_text", "done", "now", "next", "updated_at"}`. Each text field is one line, about 300 characters at most and about 1,000 in all.
 - Refresh: on every invocation; in `bypassPermissions` sessions also at the end of each later turn that did work.
 - Keep the skill's `## Keeping the file current` heading and its definition of "a turn that did work" stable: sandy's standing instruction ([rappdw/sandy#746](https://github.com/rappdw/sandy/issues/746)) defers to it. Sandy's install check also relies on `name: sitrep` in the frontmatter.
-- Status as of 2026-12-23: sandy plans the channel (#744) for 2.17.0, so no released sandy sets `brief_dir` yet and the skill writes no file today. Two follow-ups are filed: a `sandy-brief` helper that stamps the time and writes the file in one call ([rappdw/sandy#745](https://github.com/rappdw/sandy/issues/745); switch the skill's refresh to it when it ships, keeping the direct write as the fallback), and default install plus unprompted briefs in `bypassPermissions` sessions (#746).
+- The skill writes through sandy's `sandy-brief` helper in `bypassPermissions` sessions (one call; the helper stamps `updated_at`) and writes the file directly otherwise, because the helper call would prompt.
+- Status as of 2026-12-26: sandy 2.17.0 ships all of it: `brief_dir` and `sandy --print-briefs` (#744), `sandy-brief` ([#745](https://github.com/rappdw/sandy/issues/745)), and default install of this skill plus a managed instruction to refresh the brief every working turn in `bypassPermissions` sessions (#746). Sandy's install check requires `name: sitrep`, a file of at most 64 KiB, and the exact line `## Keeping the file current`.
 
 ## Meeting-Artifacts Contract (external consumers)
 
