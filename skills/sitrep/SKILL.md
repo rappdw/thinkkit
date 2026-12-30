@@ -64,13 +64,19 @@ Guidance:
   more urgent prefix and its items, and the rest follow after "Also, when convenient:".
 - **Report progress as steps, not a percentage.** "3 of 5 tasks done" is checkable; "70%
   complete" is a guess that reads like a measurement.
+- **When there is a plan, say how much of it is left.** If the work follows a list of steps (a
+  plan file, a task list), start Done with the count against the whole plan, "5 of 9 steps
+  done", and have Next say how many remain after the current one. Count parked or blocked steps
+  separately, because "7 of 9 done" hides one that is waiting for the user. If the plan isn't in
+  context, or may have changed since you read it, one read of it is fine. If there is no fixed
+  list, don't invent a total.
 - **Separate verified from believed.** Code you wrote and didn't run, a fix you didn't test, a
   commit you didn't push: say `unverified`, and say which. The user will act on this line
   without opening the session, so an optimistic "done" costs them more here than anywhere else.
 - **Work from what you already know.** Use the conversation, your task list, and any plan
   already in context. Don't investigate to produce a status; a brief that takes a dozen tool
   calls has missed its purpose. The one exception is a cheap check the brief's accuracy depends
-  on, such as whether a background task has finished.
+  on, such as reading the plan's step list or whether a background task has finished.
 - **If the session has done no work yet**, say that in the Goal line and leave it there. Don't
   invent a status.
 - **Keep each line to a sentence or two.** A fleet view shows these in a narrow column and
